@@ -65,3 +65,41 @@ Pour trouver le nombre de threads (capital dans le pattern entrelacement)
 * (gridDim.x * gridDim.y * gridDim.z) * (blockDim.x * blockDim.y * blockDim.z)
 
 Pour trouver le TID, on doit **choisir** un parcours !
+
+Combien de façons de parcourir les threads ? nbthreads factoriel.
+
+**Question d'examen** : Trouver la formule permettant de retrouver le TID étape par étape.
+Voir photo.
+
+## 2. Architecture matérielle derrière
+
+On a CPU / RAM / GPU / GRAM
+
+* Reliés par un bus PCIexpress (16 * 16 Gen3) : **18 Gb/s**
+* Pour la RAM : **50Gb/s**
+* Pour la GRAM : **350Gb/s**
+
+Paradigme : on est en mode client-serveur et on veut éviter de faire transiter des infos entre les deux car c'est un *goulet d'étranglement* !
+
+LE chef d'orchestre est toujours le client (CPU). Le serveur ne fait que d'attendre.
+
+## 3. Trois portons de code
+
+Côté hôte, côté device et interaction entre les deux.
+
+CUDA c'est un **compilateur** : nvcc.
+
+* gcc linux
+* visual win
+
+Syntaxe:
+```cpp
+__host__void m() { k <<< dg, db >>> (); } // Host
+__device__ void a() {} // Device
+__global__ void k() { a() } // Device (point d'entrée) k pour kernel cuda
+```
+
+Le host va appeler méthode globale.
+Une méthode device tourne sur le device et a été appelée par le device.
+Une méthode globale tourne sur le device mais a été appelée par le host.
+
