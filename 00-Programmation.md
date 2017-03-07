@@ -1,0 +1,1 @@
+Pour passer d'OMP à CUDA au iveau du code de **math**, on peut copier coller et simplement ajouter __device__ avant les méthodes. Tout le reste reste fixe.
