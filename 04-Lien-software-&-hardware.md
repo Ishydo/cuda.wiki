@@ -69,3 +69,40 @@ MP est SIMD.
 À éviter à tout prix, c'est quand les threads ne font pas tous la même chose. 
 
 Le pire des cas est quand ils font tous quelque chose de différent.
+
+> Question d'examen : c'est quoi la thread divergence en CUDA ? ou exercice code à produire.
+
+## Le warp
+
+> **Un warp = un ensemble de 32 threads**
+
+Ceux qui fabriquent les GPU se fichent des blocs et de la grille, leur objectif c'est de fabriquer du hardware qui exécute au mieux des warps. Un warp est forcément exécuté sur un même MP, il n'est pas cassé sur plusieurs. SI deux threads sont dans le même warp ils seront dans le même block.
+
+> **Le scheduler transforme la grille en warp, puis le warp en lot**
+
+Le MP à la fin va recevoir des lots qui contiennent des warps qui contiennent des threads.
+
+Le scheduler agit à la compilation.
+
+Les lots vont peupler la machine à états qui se trouve sur le GPU. (calcule très très vite)
+
+## Un lot
+
+Maximum possible de 64 warps. Le lot est chargé sur MP et exécuté par ce dernier.
+
+Ẽtats de warp : 
+
+ * Ready
+ * Calcul
+ * Waiting
+ * Finished
+
+Tourne dans ces états. Il faut beaucoup de warps pour que l'on ait toujours quelque chose dans l'état calcul.
+
+## Taux d'efficacité
+
+Algorithmes complexes.
+
+Un lot = une vague, une feuille excel permet de calculer le taux d'efficacité théorique.
+
+On va voir commet calculer.
