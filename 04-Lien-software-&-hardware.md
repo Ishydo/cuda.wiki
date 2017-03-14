@@ -38,3 +38,34 @@ Hardware :
  * MP
  * Core
 
+## Heuristiques de choix des valeurs
+
+-------
+
+> Si on a 24 multiprocesseurs, prévoir 24 ou un multiple de 24 blocks.
+
+**Heuristique 1 :** |block| % |MP| = 0
+
+-------
+
+-------
+
+> Si on a 192 coeurs, prévoir 192 ou un multiple de 192 threads par blocks.
+
+**Heuristique 2 :** |thread/block| % |core/MP| = 0
+
+-------
+
+## SIMT / SIMD
+
+Single Instruction Multiple Thread
+
+Dans le cours on ne fait pas la différence même s'il y en a.
+
+MP est SIMD.
+
+## Thread divergence
+
+À éviter à tout prix, c'est quand les threads ne font pas tous la même chose. 
+
+Le pire des cas est quand ils font tous quelque chose de différent.
