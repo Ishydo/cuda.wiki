@@ -106,3 +106,13 @@ Algorithmes complexes.
 Un lot = une vague, une feuille excel permet de calculer le taux d'efficacité théorique.
 
 On va voir commet calculer.
+
+memset après malloc pour initialiser à 0.
+
+Device:: code completion pour retrouver les noms.
+
+
+
+Ray tracing : 
+
+Côté host fabrique de sphères, memory management pour transférer côté device et on calcule ensuite.
